@@ -116,9 +116,7 @@ public void draw(){
   fill(255);
   textAlign(CENTER, CENTER);
   textSize(20);
-  text("ASTEROIDS SHOT DOWN:", width / 2, 25);
-  textAlign(LEFT, CENTER);
-  text(score, width / 2 + 112, 25);
+  text("ASTEROIDS SHOT DOWN: " + score, width / 2, 25);
 }
 
 public void keyPressed(){
