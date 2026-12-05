@@ -132,7 +132,7 @@ public void keyPressed(){
     downPressed = true;
   } else if (key == 'h' || key == 'H'){
     bob.hyperspace();
-  } else if (key == ' '){
+  } else if (key == 'p' || key == 'P'){
     shots.add(new Bullet(bob));
   }
 }
