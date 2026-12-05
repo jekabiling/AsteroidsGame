@@ -1,8 +1,6 @@
-class Spaceship extends Floater
-{
+class Spaceship extends Floater{
   private boolean isAccelerating = false;
-  public Spaceship()
-  {
+  public Spaceship(){
     corners = 4;
     xCorners = new int[] {-12, 15, -12, -6};
     yCorners = new int[] {-9, 0, 9, 0};
@@ -11,22 +9,35 @@ class Spaceship extends Floater
     myCenterY = height / 2;
     myXspeed = 0;
     myYspeed = 0;
+
     myPointDirection = 0;
   }
 
-  public double getCenterX() { return myCenterX; }
-  public double getCenterY() { return myCenterY; }
-  public double getXSpeed() { return myXspeed; }
-  public double getYSpeed() { return myYspeed; }
-  public double getPointDirection() { return myPointDirection; }
-  
-  public void setAccelerating(boolean accelerating)
-  {
+  public double getCenterX(){
+    return myCenterX;
+  }
+
+  public double getCenterY(){
+    return myCenterY;
+  }
+
+  public double getXSpeed(){
+    return myXspeed;
+  }
+
+  public double getYSpeed(){
+    return myYspeed;
+  }
+
+  public double getPointDirection(){
+    return myPointDirection;
+  }
+
+  public void setAccelerating(boolean accelerating){
     isAccelerating = accelerating;
   }
-  
-  public void hyperspace()
-  {
+
+  public void hyperspace(){
     myXspeed = 0;
     myYspeed = 0;
     myCenterX = Math.random() * width;
@@ -34,16 +45,16 @@ class Spaceship extends Floater
     myPointDirection = Math.random() * 360;
   }
 
-  public void show()
-  {
+  public void show(){
     pushMatrix();
+
     translate((float)myCenterX, (float)myCenterY);
     float dRadians = (float)(myPointDirection * Math.PI / 180);
     rotate(dRadians);
-
     stroke(50);
     strokeWeight(1.2);
     fill(210, 215, 220);
+
     beginShape();
     vertex(5, -6);
     vertex(-7, -23);
@@ -63,6 +74,7 @@ class Spaceship extends Floater
     stroke(50);
     strokeWeight(1.2);
     fill(210, 215, 220);
+
     beginShape();
     vertex(5, 6);
     vertex(-7, 23);
@@ -72,6 +84,7 @@ class Spaceship extends Floater
 
     fill(180, 40, 40);
     noStroke();
+
     beginShape();
     vertex(-1, 13);
     vertex(-4, 18);
@@ -113,15 +126,13 @@ class Spaceship extends Floater
     vertex(5, 3);
     endShape(CLOSE);
 
-    if (isAccelerating)
-    {
+    if (isAccelerating){
       noStroke();
       fill(255, 120, 0, 220);
       triangle(-16, -15, -27, -15, -16, -13);
       triangle(-16, 15, -27, 15, -16, 13);
       triangle(-10, -16, -21, -16, -10, -14);
       triangle(-10, 16, -21, 16, -10, 14);
-
       fill(255, 240, 100);
       triangle(-16, -14, -22, -15, -16, -13);
       triangle(-16, 14, -22, 15, -16, 13);
